@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreatorFlow | 20-in-1 Creator Suite & Multi-Browser Dashboard</title>
+    
+    <meta name="description" content="Access 20 premium utilities for content creators, including YouTube/FB/TikTok/Insta multi-browsers, thumbnail downloaders, tags generators, QR makers, and channel audit tools.">
+    <meta name="keywords" content="multi viewer, creator suite, youtube views, tags generator, description generator, thumbnail downloader, twitch multi stream, kick viewer, qr code maker, tiktok seo, channel audit">
+    <meta name="author" content="CreatorFlow">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="CreatorFlow - 20-in-1 Creator Suite & Multi-Viewer">
+    <meta property="og:description" content="Simultaneous multi-video viewports, live stream testing, description writers, keyword audit tools, and automation templates.">
+    <meta property="og:type" content="website">
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="theme-default">
+    <!-- Header Section -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fa-solid fa-wave-square logo-icon"></i>
+                <span class="logo-text">Creator<span>Flow</span></span>
+            </div>
+            
+            <!-- TOP TABS MENU -->
+            <nav class="header-nav">
+                <button class="header-tab active" data-tab="dashboard">
+                    <i class="fa-solid fa-house"></i> <span>Dashboard</span>
+                </button>
+                <button class="header-tab" data-tab="yt-views">
+                    <i class="fa-brands fa-youtube"></i> <span>YouTube Views</span>
+                </button>
+                <button class="header-tab" data-tab="fb-browser">
+                    <i class="fa-brands fa-facebook"></i> <span>Facebook Views</span>
+                </button>
+                <button class="header-tab" data-tab="insta-browser">
+                    <i class="fa-brands fa-instagram"></i> <span>Instagram Views</span>
+                </button>
+                <button class="header-tab" data-tab="tiktok-browser">
+                    <i class="fa-brands fa-tiktok"></i> <span>TikTok Views</span>
+                </button>
+            </nav>
+
+            <div class="header-tagline">
+                <span class="badge">v2.0 Premium</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-wrapper">
+        
+        <!-- TOP BANNER AD SLOT -->
+        <div class="ad-container-outer ad-top">
+            <div class="ad-card-slot">
+                <span class="ad-title-badge">SPONSOR AD</span>
+                <div class="ad-content-box">
+                    <p class="ad-banner-txt"><i class="fa-solid fa-rectangle-ad"></i> Display Advertising banner placeholder (Responsive Code Here)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DYNAMIC CONFIGURATION BOARD FOR MULTI-VIEWERS -->
+        <section class="universal-config-board glass-panel hidden" id="universal-config-board">
+            <div class="config-header">
+                <h3><i class="fa-solid fa-sliders"></i> Layout & Playback Options</h3>
+                <p>Configure screen sizes and audio behaviors to ensure high view-counting authentication.</p>
+            </div>
+            <div class="settings-grid">
+                
+                <!-- Grid Capacity Presets -->
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <i class="fa-solid fa-border-all card-icon"></i>
+                        <div>
+                            <h4>Grid Capacity</h4>
+                            <p>Number of active viewports</p>
+                        </div>
+                    </div>
+                    <div class="grid-presets">
+                        <button class="preset-btn" data-count="2">2x</button>
+                        <button class="preset-btn active" data-count="4">4x</button>
+                        <button class="preset-btn" data-count="8">8x</button>
+                        <button class="preset-btn" data-count="12">12x</button>
+                        <button class="preset-btn" data-count="16">16x</button>
+                        <div class="custom-count-wrapper">
+                            <input type="number" id="custom-count" min="1" max="32" placeholder="Custom" title="Custom capacity (Max 32)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aspect Ratio & Playback Quality -->
+                <div class="setting-card">
+                    <div class="setting-header">
+                        <i class="fa-solid fa-maximize card-icon"></i>
+                        <div>
+                            <h4>Orientation & Audio Mode</h4>
+                            <p>Setup frame view and audio security</p>
+                        </div>
+                    </div>
+                    <div class="ratio-options-wrapper">
+                        <!-- Ratio Toggle -->
+                        <div class="toggle-group">
+                            <button class="ratio-btn active" data-ratio="16/9">
+                                <i class="fa-solid fa-tv"></i> Landscape (16:9)
+                            </button>
+                            <button class="ratio-btn" data-ratio="9/16">
+                                <i class="fa-solid fa-mobile-screen-button"></i> Portrait (9:16)
+                            </button>
+                        </div>
+                        
+                        <!-- Audio Mode Toggle -->
+                        <div class="audio-mode-selector">
+                            <span class="selector-label">Play Mode:</span>
+                            <div class="toggle-group audio-toggle">
+                                <button class="audio-btn active" data-mute="1" title="Autoplays immediately but has lower view counts">
+                                    <i class="fa-solid fa-volume-xmark"></i> Muted Autoplay
+                                </button>
+                                <button class="audio-btn" data-mute="0" title="Requires manual click on each play button but is 100% counted as real views">
+                                    <i class="fa-solid fa-volume-high"></i> Unmuted (Real Views)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- DYNAMIC WORKSPACE PANEL -->
+        <div class="workspace-card glass-panel" id="workspace-card">
+
+            <!-- ==========================================
+                 0. CENTRAL TOOL DASHBOARD LANDING PAGE
+                 ========================================== -->
+            <section class="tool-section active" id="tool-dashboard">
+                <div class="dashboard-banner">
+                    <h2>Welcome to CreatorFlow Hub</h2>
+                    <p>Select any of the 20 professional tools below to load into your active workspace sandbox.</p>
+                </div>
+
+                <!-- CATEGORY 1: MULTI-VIEWERS -->
+                <div class="dashboard-cat-block">
+                    <h3 class="cat-title"><i class="fa-solid fa-circle-play text-youtube"></i> Multi-Viewers & Playback</h3>
+                    <div class="tools-grid">
+                        <div class="tool-card hover-card border-youtube" data-target="multi-live">
+                            <i class="fa-solid fa-tower-broadcast card-ico yt-accent"></i>
+                            <h4>1. Multi Live Browser</h4>
+                            <p>Play multiple Live streams (YT, Twitch, Kick) simultaneously.</p>
+                        </div>
+                        <div class="tool-card hover-card border-youtube" data-target="multi-shorts">
+                            <i class="fa-solid fa-mobile-screen card-ico yt-accent"></i>
+                            <h4>2. Multi Shorts Views</h4>
+                            <p>Play multiple vertical YouTube Shorts side-by-side.</p>
+                        </div>
+                        <div class="tool-card hover-card border-primary" data-target="multi-browser">
+                            <i class="fa-solid fa-window-restore card-ico def-accent"></i>
+                            <h4>3. Multi Browser</h4>
+                            <p>Load general websites across multiple frame slots.</p>
+                        </div>
+                        <div class="tool-card hover-card border-primary" data-target="multi-browser-2">
+                            <i class="fa-solid fa-table-cells card-ico def-accent"></i>
+                            <h4>4. Multi Browser 2.O</h4>
+                            <p>Preview websites across Mobile, Tablet, and Desktop viewports.</p>
+                        </div>
+                        <div class="tool-card hover-card border-youtube" data-target="yt-views">
+                            <i class="fa-brands fa-youtube card-ico yt-accent"></i>
+                            <h4>5. YouTube Video Views</h4>
+                            <p>Loop and load YouTube video players in multiple frames.</p>
+                        </div>
+                        <div class="tool-card hover-card border-instagram" data-target="insta-browser">
+                            <i class="fa-brands fa-instagram card-ico insta-accent"></i>
+                            <h4>9. Insta Browser</h4>
+                            <p>Open multiple Instagram reels/posts side-by-side.</p>
+                        </div>
+                        <div class="tool-card hover-card border-instagram" data-target="insta-live">
+                            <i class="fa-solid fa-circle-play card-ico insta-accent"></i>
+                            <h4>10. Insta Live</h4>
+                            <p>Simulate layout feeds for Instagram Live in templates.</p>
+                        </div>
+                        <div class="tool-card hover-card border-tiktok" data-target="tiktok-browser">
+                            <i class="fa-brands fa-tiktok card-ico tt-accent"></i>
+                            <h4>11. TikTok Browser</h4>
+                            <p>Embed and play multiple TikTok desktop videos.</p>
+                        </div>
+                        <div class="tool-card hover-card border-bilibili" data-target="bilibili-browser">
+                            <i class="fa-solid fa-tv card-ico bili-accent"></i>
+                            <h4>12. Bilibili Browser</h4>
+                            <p>Play multiple Chinese Bilibili videos using BV ids.</p>
+                        </div>
+                        <div class="tool-card hover-card border-twitch" data-target="twitch-browser">
+                            <i class="fa-brands fa-twitch card-ico twitch-accent"></i>
+                            <h4>13. Twitch Browser</h4>
+                            <p>Stream multiple Twitch channels side-by-side.</p>
+                        </div>
+                        <div class="tool-card hover-card border-kick" data-target="kick-browser">
+                            <i class="fa-solid fa-gamepad card-ico kick-accent"></i>
+                            <h4>14. Kick Browser</h4>
+                            <p>Monitor multiple Kick streams simultaneously.</p>
+                        </div>
+                        <div class="tool-card hover-card border-facebook" data-target="fb-browser">
+                            <i class="fa-brands fa-facebook card-ico fb-accent"></i>
+                            <h4>18. FB Browser</h4>
+                            <p>Render multiple Facebook video player viewports.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CATEGORY 2: SEO TOOLS -->
+                <div class="dashboard-cat-block">
+                    <h3 class="cat-title"><i class="fa-solid fa-magnifying-glass-chart text-success"></i> SEO & Metadata Tools</h3>
+                    <div class="tools-grid">
+                        <div class="tool-card hover-card border-youtube" data-target="yt-thumbnail">
+                            <i class="fa-solid fa-image card-ico yt-accent"></i>
+                            <h4>6. YouTube Thumbnail</h4>
+                            <p>Extract and download original High-Definition thumbnails.</p>
+                        </div>
+                        <div class="tool-card hover-card border-youtube" data-target="yt-desc">
+                            <i class="fa-solid fa-file-pen card-ico yt-accent"></i>
+                            <h4>7. YT Desc Generator</h4>
+                            <p>Write optimized social description templates in seconds.</p>
+                        </div>
+                        <div class="tool-card hover-card border-success" data-target="tags-generate">
+                            <i class="fa-solid fa-tags card-ico success-accent"></i>
+                            <h4>8. Tags Generate</h4>
+                            <p>Enter seed keywords to expand optimized video tags.</p>
+                        </div>
+                        <div class="tool-card hover-card border-tiktok" data-target="tiktok-seo">
+                            <i class="fa-solid fa-chart-line card-ico tt-accent"></i>
+                            <h4>17. TikTok SEO</h4>
+                            <p>Extract trend hashtag checklists for TikTok algorithms.</p>
+                        </div>
+                        <div class="tool-card hover-card border-success" data-target="yt-audit">
+                            <i class="fa-solid fa-gauge-high card-ico success-accent"></i>
+                            <h4>20. YouTube Audit</h4>
+                            <p>Run title and descriptions checks to score your video SEO.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CATEGORY 3: UTILITIES & AUTOMATIONS -->
+                <div class="dashboard-cat-block">
+                    <h3 class="cat-title"><i class="fa-solid fa-screwdriver-wrench text-warning"></i> Utilities & Planners</h3>
+                    <div class="tools-grid">
+                        <div class="tool-card hover-card border-warning" data-target="qr-code">
+                            <i class="fa-solid fa-qrcode card-ico warning-accent"></i>
+                            <h4>19. Anything QR Code</h4>
+                            <p>Instantly generate standard vector QR codes for any link.</p>
+                        </div>
+                        <div class="tool-card hover-card border-youtube" data-target="yt-sine">
+                            <i class="fa-solid fa-clipboard-list card-ico yt-accent"></i>
+                            <h4>15. YT-Sine Plan</h4>
+                            <p>Automate posting checklists for multiple YouTube channels.</p>
+                        </div>
+                        <div class="tool-card hover-card border-instagram" data-target="insta-sine">
+                            <i class="fa-solid fa-calendar-check card-ico insta-accent"></i>
+                            <h4>16. Insta-Sine Plan</h4>
+                            <p>Plan posts and tasks calendars for Instagram handles.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 1. MULTI LIVE BROWSER
+                 ========================================== -->
+            <section class="tool-section" id="tool-multi-live">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-solid fa-tower-broadcast"></i> Multi Live Browser</h2>
+                    <p>Play multiple Live Stream channels (YouTube Live, Twitch, Kick) simultaneously to monitor feeds.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="live-url">Enter Live Video or Channel Link</label>
+                        <div class="input-row">
+                            <input type="url" id="live-url" placeholder="e.g., https://www.youtube.com/watch?v=live_id or https://twitch.tv/streamer">
+                            <button class="btn-primary btn-tool-action" data-action="generate-live"><i class="fa-solid fa-bolt"></i> Launch Live</button>
+                        </div>
+                    </div>
+
+                    <!-- Platform view/watchtime guide -->
+                    <div class="platform-guide-box border-youtube">
+                        <h4><i class="fa-brands fa-youtube"></i> Multi Live stream Monitoring Tips</h4>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Multitasking Feed:</strong> Renders Twitch, Kick, and YouTube Live concurrently, perfect for content synchronizing checkups.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Referrer Verification:</strong> Live counters filter out streams served over local <code>file://</code> parameters. Always push this site to GitHub Pages to ensure secure, counted views.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Incognito VPN:</strong> Open your live simulator inside a browser Private/Incognito window with a rotated VPN IP to optimize viewer counts safely.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 2. MULTI SHORTS VIEWS
+                 ========================================== -->
+            <section class="tool-section" id="tool-multi-shorts">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-solid fa-mobile-screen"></i> Multi Shorts Views</h2>
+                    <p>Simulate video playback for YouTube Shorts in vertical mobile ratios (9:16) side-by-side.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="shorts-url">Enter YouTube Shorts Link</label>
+                        <div class="input-row">
+                            <input type="url" id="shorts-url" placeholder="e.g., https://www.youtube.com/shorts/tPEE9ZwTmy0">
+                            <button class="btn-primary btn-tool-action" data-action="generate-shorts"><i class="fa-solid fa-bolt"></i> Generate Shorts</button>
+                        </div>
+                    </div>
+
+                    <!-- Platform view/watchtime guide -->
+                    <div class="platform-guide-box border-youtube">
+                        <h4><i class="fa-brands fa-youtube"></i> YouTube Shorts Watch Time Tips</h4>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>100% Real Views:</strong> Toggle **Unmuted Mode** and manually click play on the generated iframes. Muted autoplays are audited as robot traffic and filtered out.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Shorts Loop Advantage:</strong> YouTube Shorts are configured to loop indefinitely. Keeping the frames active boosts accumulated page watch time.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Referrer Safety:</strong> Run the suite from your live HTTPS GitHub Pages URL to pass YouTube's security check.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 3. MULTI BROWSER
+                 ========================================== -->
+            <section class="tool-section" id="tool-multi-browser">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-solid fa-window-restore"></i> Multi Browser</h2>
+                    <p>Open any website or web application link across multiple layout frame windows.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="browser-url">Enter Web URL to Render</label>
+                        <div class="input-row">
+                            <input type="url" id="browser-url" placeholder="https://example.com">
+                            <button class="btn-primary btn-tool-action" data-action="generate-browser"><i class="fa-solid fa-bolt"></i> Open Views</button>
+                        </div>
+                    </div>
+                    <div class="alert-info-mini">
+                        <i class="fa-solid fa-circle-question"></i> Note: Some sites block iframe loading via <strong>X-Frame-Options</strong>. These will show as blank. Use iframe-embeddable sites.
+                    </div>
+
+                    <!-- Platform guide -->
+                    <div class="platform-guide-box border-primary">
+                        <h4><i class="fa-solid fa-window-restore"></i> Multi-Browser Testing Tips</h4>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Cross-site testing:</strong> Monitor layout behaviors across identical viewports simultaneously.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Sandbox security:</strong> Live mode isolates iframes in secure sandboxes. If a site fails to render, check the console logs for frame blocking errors.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 4. MULTI BROWSER 2.O
+                 ========================================== -->
+            <section class="tool-section" id="tool-multi-browser-2">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-solid fa-table-cells"></i> Multi Browser 2.O (Device viewports)</h2>
+                    <p>Preview websites across multiple simulated mobile, tablet, and desktop dimensions concurrently.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="browser2-url">Enter Web URL</label>
+                        <div class="input-row">
+                            <input type="url" id="browser2-url" placeholder="https://example.com">
+                            <button class="btn-primary btn-tool-action" data-action="generate-browser-2"><i class="fa-solid fa-bolt"></i> Render Simulator</button>
+                        </div>
+                    </div>
+                    <div class="simulator-presets-note">
+                        <p>Loads 4 standard viewports:</p>
+                        <ul class="device-list-preview">
+                            <li><i class="fa-solid fa-mobile-screen"></i> Mobile (375x667)</li>
+                            <li><i class="fa-solid fa-mobile-screen-button"></i> Mobile Large (414x896)</li>
+                            <li><i class="fa-solid fa-tablet-screen-button"></i> Tablet (768x1024)</li>
+                            <li><i class="fa-solid fa-laptop"></i> Desktop (1200x800)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Platform guide -->
+                    <div class="platform-guide-box border-primary">
+                        <h4><i class="fa-solid fa-table-cells"></i> Viewport Simulation & Responsive Design Tips</h4>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Media Queries check:</strong> Ensure element layouts adjust cleanly on Mobile, Tablet, and Desktop breakpoints simultaneously.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Local Dev check:</strong> Run the site on <code>localhost</code> to relax security rules and preview local HTML designs instantly.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 5. YOUTUBE VIDEO VIEWS
+                 ========================================== -->
+            <section class="tool-section" id="tool-yt-views">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-brands fa-youtube"></i> YouTube Video Views</h2>
+                    <p>Render multiple YouTube video players (16:9 Landscape) with looping active.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="yt-url">Enter YouTube Video Link</label>
+                        <div class="input-row">
+                            <input type="url" id="yt-url" placeholder="e.g., https://www.youtube.com/watch?v=dQw4w9WgXcQ">
+                            <button class="btn-primary btn-tool-action" data-action="generate-yt-views"><i class="fa-solid fa-bolt"></i> Generate Players</button>
+                        </div>
+                    </div>
+
+                    <!-- Platform view/watchtime guide -->
+                    <div class="platform-guide-box border-youtube">
+                        <h4><i class="fa-brands fa-youtube"></i> YouTube Real View & Watch Time Tips</h4>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>100% Real Views:</strong> Toggle **Unmuted Mode** and manually click play on the generated iframes. Muted autoplays are audited as robot traffic and filtered out.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>The 30-Second Rule:</strong> YouTube requires a viewer to watch a video for at least 30 seconds to count it as a real view.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Referrer Safety:</strong> Run the suite from your live HTTPS GitHub Pages URL to pass YouTube's security check.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Session Variety:</strong> Clear cache, use Incognito/Private window, and route through a rotated VPN IP so the players run under unique session origins.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 6. YOUTUBE THUMBNAIL
+                 ========================================== -->
+            <section class="tool-section" id="tool-yt-thumbnail">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-solid fa-image"></i> YouTube Thumbnail Downloader</h2>
+                    <p>Extract and download original High-Definition thumbnails directly from any YouTube video link.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="thumb-url">Enter YouTube Video Link</label>
+                        <div class="input-row">
+                            <input type="url" id="thumb-url" placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ">
+                            <button class="btn-primary btn-tool-action" data-action="extract-thumbnail"><i class="fa-solid fa-image"></i> Get Thumbnail</button>
+                        </div>
+                    </div>
+                    <div class="thumbnail-result-box hidden" id="thumbnail-results">
+                        <!-- Results populated by Javascript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 7. YOUTUBE DESCRIPTION GENERATOR
+                 ========================================== -->
+            <section class="tool-section" id="tool-yt-desc">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-solid fa-file-pen"></i> YouTube Description Generator</h2>
+                    <p>Generate highly-optimized description layouts using title details, socials, and structure presets.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="desc-generator-form">
+                        <div class="form-group-split">
+                            <div class="form-group">
+                                <label for="desc-title">Video Title</label>
+                                <input type="text" id="desc-title" placeholder="How to grow your channel in 2026">
+                            </div>
+                            <div class="form-group">
+                                <label for="desc-cta">Primary Call-to-Action</label>
+                                <input type="text" id="desc-cta" placeholder="Subscribe for weekly developer updates!">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="desc-about">About/Summary of Video (1-2 sentences)</label>
+                            <textarea id="desc-about" rows="3" placeholder="In this video we review key creator trends and multi-browser configurations."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="desc-socials">Social Links / Website URLs (one per line)</label>
+                            <textarea id="desc-socials" rows="3" placeholder="Website: https://example.com&#10;Twitter: https://twitter.com"></textarea>
+                        </div>
+                        <button class="btn-primary" id="btn-generate-desc"><i class="fa-solid fa-cog"></i> Generate Description</button>
+                        
+                        <div class="desc-result-box hidden" id="desc-result-wrapper">
+                            <div class="result-header">
+                                <h4>Generated Description Template</h4>
+                                <button class="btn-copy-code" id="btn-copy-desc"><i class="fa-solid fa-copy"></i> Copy Text</button>
+                            </div>
+                            <textarea id="desc-output-textarea" readonly rows="8"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 8. TAGS GENERATE
+                 ========================================== -->
+            <section class="tool-section" id="tool-tags-generate">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-solid fa-tags"></i> SEO Keyword Tags Generator</h2>
+                    <p>Enter a core topic or keyword seed to generate highly matching SEO meta tags for your video uploads.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="tag-seed">Enter Seed Keyword/Topic</label>
+                        <div class="input-row">
+                            <input type="text" id="tag-seed" placeholder="e.g. facebook views booster, cooking tutorials">
+                            <button class="btn-primary btn-tool-action" data-action="generate-tags"><i class="fa-solid fa-tags"></i> Generate Tags</button>
+                        </div>
+                    </div>
+                    <div class="tags-result-box hidden" id="tags-results">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 9. INSTA BROWSER
+                 ========================================== -->
+            <section class="tool-section" id="tool-insta-browser">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-brands fa-instagram"></i> Instagram Browser</h2>
+                    <p>Open multiple Instagram reels or posts simultaneously using the official responsive embeds.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="insta-url">Enter Instagram Reel/Post Link</label>
+                        <div class="input-row">
+                            <input type="url" id="insta-url" placeholder="https://www.instagram.com/reel/C8xYz12345/">
+                            <button class="btn-primary btn-tool-action" data-action="generate-insta"><i class="fa-solid fa-bolt"></i> Generate Instas</button>
+                        </div>
+                    </div>
+
+                    <!-- Platform view/watchtime guide -->
+                    <div class="platform-guide-box border-instagram">
+                        <h4><i class="fa-brands fa-instagram"></i> Instagram Reels Views & Testing Tips</h4>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Public Feeds only:</strong> Instagram embeds do not support private accounts. Profiles must be set to public for iframes to load.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>100% Secure Views:</strong> Direct profile hits are tracked via Instagram's browser session. Running the tool over live HTTPS (GitHub Pages) enables clean session checks.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Audio Policy:</strong> Switch to **Unmuted Mode** to prevent browser autoplay policies from blocking/ignoring reels reach.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 10. INSTA LIVE
+                 ========================================== -->
+            <section class="tool-section" id="tool-insta-live">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-solid fa-circle-play"></i> Instagram Live Simulator</h2>
+                    <p>Test layout dimensions for Instagram Live stream feeds in concurrent vertical templates.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="insta-live-url">Enter Instagram Video Embed or Share URL</label>
+                        <div class="input-row">
+                            <input type="url" id="insta-live-url" placeholder="https://www.instagram.com/.../embed/">
+                            <button class="btn-primary btn-tool-action" data-action="generate-insta-live"><i class="fa-solid fa-bolt"></i> Render Simulator</button>
+                        </div>
+                    </div>
+
+                    <!-- Platform guide -->
+                    <div class="platform-guide-box border-instagram">
+                        <h4><i class="fa-brands fa-instagram"></i> Instagram Live Stream monitoring tips</h4>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Embed format:</strong> Copy the official embed URL format from Instagram's options dashboard to ensure layout integrity.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Incognito check:</strong> Log out of Instagram in the private window to check how anonymous viewers see your streams.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 11. TIKTOK BROWSER
+                 ========================================== -->
+            <section class="tool-section" id="tool-tiktok-browser">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-brands fa-tiktok"></i> TikTok Browser</h2>
+                    <p>Embed and play multiple TikTok videos on a single testing screen.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="tiktok-url">Enter TikTok Video Link (Desktop Format)</label>
+                        <div class="input-row">
+                            <input type="url" id="tiktok-url" placeholder="https://www.tiktok.com/@mrbeast/video/7381234567890123456">
+                            <button class="btn-primary btn-tool-action" data-action="generate-tiktok"><i class="fa-solid fa-bolt"></i> Generate TikToks</button>
+                        </div>
+                    </div>
+
+                    <!-- Platform view/watchtime guide -->
+                    <div class="platform-guide-box border-tiktok">
+                        <h4><i class="fa-brands fa-tiktok"></i> TikTok Views & Watch Time Tips</h4>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>100% Secure Views:</strong> TikTok's algorithm counts playbacks based on user interactions (play, loop time, share). Use **Unmuted Play Mode** and click manual play.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Desktop URL:</strong> Enter the full desktop URL format (`tiktok.com/@user/video/id`). Short links (vt/vm) are blocked by browser CORS restrictions.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Incognito Sessions:</strong> Use Incognito mode with cookies enabled to prevent browser-level duplicate session logs.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 12. BILIBILI BROWSER
+                 ========================================== -->
+            <section class="tool-section" id="tool-bilibili-browser">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-solid fa-tv"></i> Bilibili Browser</h2>
+                    <p>Monitor or view multiple Bilibili videos using localized iframe embeds.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="bili-url">Enter Bilibili Video Link (BV/AV Formats)</label>
+                        <div class="input-row">
+                            <input type="url" id="bili-url" placeholder="e.g., https://www.bilibili.com/video/BV1xx411c7xx/">
+                            <button class="btn-primary btn-tool-action" data-action="generate-bilibili"><i class="fa-solid fa-bolt"></i> Load Bilibilis</button>
+                        </div>
+                    </div>
+
+                    <!-- Platform guide -->
+                    <div class="platform-guide-box border-bilibili">
+                        <h4><i class="fa-solid fa-tv"></i> Bilibili Video Playback Tips</h4>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>BV Extraction:</strong> Input the standard BV link. The parser automatically extracts the ID and formats Bilibili's wide high-quality player.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>CORS restrictions:</strong> Runs seamlessly on secure HTTPS domains (GitHub Pages).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 13. TWITCH BROWSER
+                 ========================================== -->
+            <section class="tool-section" id="tool-twitch-browser">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-brands fa-twitch"></i> Twitch stream Browser</h2>
+                    <p>Watch multiple Twitch live stream channels side-by-side (multistream setup).</p>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="twitch-url">Enter Twitch Channel URL or Username</label>
+                        <div class="input-row">
+                            <input type="text" id="twitch-url" placeholder="e.g., ninja, xqc, or full Twitch link">
+                            <button class="btn-primary btn-tool-action" data-action="generate-twitch"><i class="fa-solid fa-bolt"></i> Launch streams</button>
+                        </div>
+                    </div>
+
+                    <!-- Platform guide -->
+                    <div class="platform-guide-box border-twitch">
+                        <h4><i class="fa-brands fa-twitch"></i> Twitch Multi-Streaming Tips</h4>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Parent Domain:</strong> Twitch iframes require the parent domain parameter to load. The script automatically fetches `localhost` or your live URL to satisfy this rule.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Engagement rules:</strong> Twitch counts active viewers only when players are unmuted. Use the **Unmuted Mode** for stream auditing.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 14. KICK BROWSER
+                 ========================================== -->
+            <section class="tool-section" id="tool-kick-browser">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-solid fa-gamepad"></i> Kick Stream Browser</h2>
+                    <p>Open multiple Kick stream screens side-by-side using player iframes.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="kick-url">Enter Kick Channel Name or URL</label>
+                        <div class="input-row">
+                            <input type="text" id="kick-url" placeholder="e.g. streamer_name or full Kick link">
+                            <button class="btn-primary btn-tool-action" data-action="generate-kick"><i class="fa-solid fa-bolt"></i> Launch Kick</button>
+                        </div>
+                    </div>
+
+                    <!-- Platform guide -->
+                    <div class="platform-guide-box border-kick">
+                        <h4><i class="fa-solid fa-gamepad"></i> Kick Live Monitoring Tips</h4>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Stream monitoring:</strong> Input streamer username. The parser formats the Kick responsive player instantly.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Audio configs:</strong> Uncheck autoplay mute mode if you want the stream audio to run dynamically.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 15. YT-SINE AUTOMATION PLANNER
+                 ========================================== -->
+            <section class="tool-section" id="tool-yt-sine">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-solid fa-clipboard-list"></i> YT-Sine: YouTube Checklist & Sign-in Manager</h2>
+                    <p>Manage and log multiple Google/YouTube account details and uploading schedules locally.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="automation-manager">
+                        <div class="form-group-split">
+                            <div class="form-group">
+                                <label for="sine-channel">Channel Name</label>
+                                <input type="text" id="sine-channel" placeholder="Apex Gaming Hub">
+                            </div>
+                            <div class="form-group">
+                                <label for="sine-email">Logged Email</label>
+                                <input type="email" id="sine-email" placeholder="apextech@gmail.com">
+                            </div>
+                        </div>
+                        <button class="btn-primary" id="btn-add-sine"><i class="fa-solid fa-plus"></i> Save Channel Node</button>
+                        
+                        <div class="planner-dashboard-list">
+                            <h4>Active Channel Checklists</h4>
+                            <div class="planner-table-container" id="sine-nodes-container">
+                                <!-- Populated via Javascript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 16. INSTA-SINE AUTOMATION PLANNER
+                 ========================================== -->
+            <section class="tool-section" id="tool-insta-sine">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-solid fa-calendar-check"></i> Insta-Sine: Instagram Posting Checklist Planner</h2>
+                    <p>Organize post layouts, hashtags, and task timelines for multiple Instagram handle profiles.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="automation-manager">
+                        <div class="form-group-split">
+                            <div class="form-group">
+                                <label for="insta-sine-handle">Instagram Handle</label>
+                                <input type="text" id="insta-sine-handle" placeholder="@urban_photography">
+                            </div>
+                            <div class="form-group">
+                                <label for="insta-sine-niche">Profile Niche</label>
+                                <input type="text" id="insta-sine-niche" placeholder="Travel/Nature">
+                            </div>
+                        </div>
+                        <button class="btn-primary" id="btn-add-insta-sine"><i class="fa-solid fa-plus"></i> Save Profile Task</button>
+                        
+                        <div class="planner-dashboard-list">
+                            <h4>Profile Tasks Tracker</h4>
+                            <div class="planner-table-container" id="insta-sine-nodes-container">
+                                <!-- Populated via Javascript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 17. TIKTOK SEO HELPER
+                 ========================================== -->
+            <section class="tool-section" id="tool-tiktok-seo">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-solid fa-chart-line"></i> TikTok SEO Keyword Planner</h2>
+                    <p>Extract and expand search keywords and trending hashtags custom-fit to TikTok's algorithm.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="tiktok-keyword">Enter Target Topic/Search Term</label>
+                        <div class="input-row">
+                            <input type="text" id="tiktok-keyword" placeholder="e.g., gym hacks, quick cooking">
+                            <button class="btn-primary btn-tool-action" data-action="generate-tiktok-seo"><i class="fa-solid fa-rocket"></i> Get TikTok SEO</button>
+                        </div>
+                    </div>
+                    <div class="tags-result-box hidden" id="tiktok-seo-results">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 18. FB BROWSER
+                 ========================================== -->
+            <section class="tool-section" id="tool-fb-browser">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-brands fa-facebook"></i> Facebook Browser</h2>
+                    <p>Launch multiple Facebook video player screens simultaneously using plugins.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="fb-url">Enter Facebook Video/Reel/Profile Link</label>
+                        <div class="input-row">
+                            <input type="url" id="fb-url" placeholder="https://www.facebook.com/watch/?v=123456789 or profile link">
+                            <button class="btn-primary btn-tool-action" data-action="generate-fb"><i class="fa-solid fa-bolt"></i> Generate Facebooks</button>
+                        </div>
+                    </div>
+
+                    <!-- Platform view/watchtime guide -->
+                    <div class="platform-guide-box border-facebook">
+                        <h4><i class="fa-brands fa-facebook"></i> Facebook Page Watch Time & View Tips</h4>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>100% Real Views:</strong> Toggle **Unmuted Mode** and manually click play on the generated iframes. Muted autoplays on pages do not count towards standard video reach.</li>
+                            <li><strong>Secure Embed Audit:</strong> Facebook checks for cross-origin domain headers. Deploying this site on **GitHub Pages** satisfies the HTTPS referrer check.</li>
+                            <li><i class="fa-solid fa-circle-check"></i> <strong>Profile / Page Timelines:</strong> If you enter a Facebook Page or Profile URL (instead of a video), the tool automatically switches formats to embed the timeline feeds cleanly!</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 19. ANYTHING QR CODE
+                 ========================================== -->
+            <section class="tool-section" id="tool-qr-code">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-solid fa-qrcode"></i> Anything QR Code Generator</h2>
+                    <p>Instantly generate standard vector-grade QR codes from any web URL, text snippet, or profile link.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="form-group">
+                        <label for="qr-data">Enter text or URL to encode</label>
+                        <div class="input-row">
+                            <input type="text" id="qr-data" placeholder="https://myportfolio.com or text sample">
+                            <button class="btn-primary" id="btn-generate-qr"><i class="fa-solid fa-qrcode"></i> Create QR</button>
+                        </div>
+                    </div>
+                    <div class="qr-result-box hidden" id="qr-result-wrapper">
+                        <div class="qr-image-card">
+                            <img id="qr-img" src="" alt="QR Code">
+                            <a class="btn-primary" id="btn-download-qr" href="" target="_blank" download="qrcode.png"><i class="fa-solid fa-download"></i> Save Image</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 20. YOUTUBE AUDIT
+                 ========================================== -->
+            <section class="tool-section" id="tool-yt-audit">
+                <div class="back-dashboard-row">
+                    <button class="btn-back-dashboard"><i class="fa-solid fa-arrow-left"></i> Back to Tools Dashboard</button>
+                </div>
+                <div class="tool-header">
+                    <h2><i class="fa-solid fa-gauge-high"></i> YouTube Video SEO Audit</h2>
+                    <p>Audit title, description, and keywords to calculate an optimization SEO score and checklist.</p>
+                </div>
+                <div class="tool-body">
+                    <div class="desc-generator-form">
+                        <div class="form-group">
+                            <label for="audit-title">Target Video Title</label>
+                            <input type="text" id="audit-title" placeholder="How to get views - Fast methods">
+                        </div>
+                        <div class="form-group-split">
+                            <div class="form-group">
+                                <label for="audit-tags">Video Tags (Comma separated)</label>
+                                <input type="text" id="audit-tags" placeholder="views, booster, multi views">
+                            </div>
+                            <div class="form-group">
+                                <label for="audit-category">Niche Category</label>
+                                <select id="audit-category">
+                                    <option value="tech">Tech & Development</option>
+                                    <option value="gaming">Gaming</option>
+                                    <option value="education">Education</option>
+                                    <option value="entertainment">Entertainment / Vlogs</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="audit-desc">Video Description Content</label>
+                            <textarea id="audit-desc" rows="4" placeholder="Paste your planned video description layout here."></textarea>
+                        </div>
+                        <button class="btn-primary" id="btn-run-audit"><i class="fa-solid fa-gauge-high"></i> Run SEO Audit</button>
+                        
+                        <div class="audit-result-box hidden" id="audit-result-wrapper">
+                            <div class="audit-metrics">
+                                <div class="audit-score-circle">
+                                    <span class="audit-score-number" id="audit-score-val">0</span>
+                                    <span class="audit-score-lbl">SEO SCORE</span>
+                                </div>
+                                <div class="audit-feedback">
+                                    <h4>Audit Checklist Recommendations</h4>
+                                    <ul class="audit-checklist-list" id="audit-checklist-ul">
+                                        <!-- Dynamic feedback items -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- DYNAMIC RESULTS DISPLAY AREA FOR MULTI-VIEWERS -->
+        <div class="dynamic-results-card hidden" id="dynamic-results-card">
+            <div class="results-header-bar">
+                <h3><i class="fa-solid fa-cubes"></i> Active Multi-Viewport Grid</h3>
+                <div class="results-controls">
+                    <span id="viewport-status-text">4 Active Frames</span>
+                    <button class="btn-action-small" id="btn-results-reload"><i class="fa-solid fa-rotate-right"></i> Reload All</button>
+                    <button class="btn-action-small btn-clear-danger" id="btn-results-clear"><i class="fa-solid fa-trash-can"></i> Close All</button>
+                </div>
+            </div>
+            
+            <!-- Safe domain referrer advice alert box -->
+            <div class="alert-info-mini border-glow" style="margin: 0 0 1rem 0;">
+                <i class="fa-solid fa-circle-info"></i>
+                <span><strong>Boost Verification:</strong> Run browser in <strong>Incognito Mode</strong> and ensure this site is loaded from an HTTPS domain (like GitHub Pages) so platforms count plays authentically.</span>
+            </div>
+
+            <div class="video-grid animate-fade-in" id="main-video-grid">
+                <!-- injected dynamic frames -->
+            </div>
+        </div>
+
+        <!-- BOTTOM BANNER AD SLOT -->
+        <div class="ad-container-outer ad-bottom">
+            <div class="ad-card-slot">
+                <span class="ad-title-badge">SPONSOR AD</span>
+                <div class="ad-content-box">
+                    <p class="ad-banner-txt"><i class="fa-solid fa-rectangle-ad"></i> Display Advertising banner placeholder (Responsive Code Here)</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Ad-Gate Interstitial Modal -->
+    <div class="ad-gate-backdrop" id="ad-gate-modal">
+        <div class="ad-gate-modal glass-panel">
+            <div class="ad-gate-header">
+                <i class="fa-solid fa-lock-open lock-icon"></i>
+                <h3>Security Ad-Gate</h3>
+                <p>Establishing secure viewport rendering channels...</p>
+            </div>
+            
+            <div class="ad-gate-ad-box">
+                <span class="ad-label-small">ADVERTISEMENT SPONSOR</span>
+                <div class="ad-gate-slot">
+                    <h4>High-Speed Frame Multitasking</h4>
+                    <p>Unlock access to generating multiple sandbox viewports.</p>
+                    <div class="mock-premium-banner">
+                        <i class="fa-solid fa-shield-halved"></i> Security Active
+                    </div>
+                </div>
+            </div>
+
+            <div class="ad-gate-actions">
+                <div class="countdown-circle">
+                    <svg class="progress-ring" width="60" height="60">
+                        <circle class="progress-ring-circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="4" fill="transparent" r="26" cx="30" cy="30"/>
+                        <circle class="progress-ring-circle" id="progress-indicator" stroke="var(--primary-color)" stroke-width="4" fill="transparent" r="26" cx="30" cy="30"/>
+                    </svg>
+                    <span class="countdown-number" id="countdown-number">10</span>
+                </div>
+                <button class="btn-unlock disabled" id="btn-unlock-close" disabled>
+                    <i class="fa-solid fa-circle-check"></i> Initializing...
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>&copy; 2026 CreatorFlow. Built with vanilla CSS & JS for high-speed local processing. All rights reserved.</p>
+    </footer>
+
+    <!-- JS -->
+    <script src="index.js"></script>
+</body>
+</html>
