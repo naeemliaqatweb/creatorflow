@@ -769,8 +769,43 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     function generateKeywordsList(seed) {
+        let clean = seed.toLowerCase().trim();
+        
+        // Intercept URLs to prevent yielding tags containing URL strings
+        if (clean.startsWith('http://') || clean.startsWith('https://') || clean.includes('www.')) {
+            if (clean.includes('facebook.com') || clean.includes('fb.watch') || clean.includes('fb.com')) {
+                return [
+                    'facebook reel', 'fb reels', 'viral reels', 'reels algorithm',
+                    'facebook views', 'fb views booster', 'facebook video', 'facebook marketing',
+                    'get reels views', 'facebook watch', 'fb video seo', 'go viral on facebook',
+                    'facebook engagement', 'social media growth', 'reels monetization'
+                ];
+            } else if (clean.includes('youtube.com') || clean.includes('youtu.be')) {
+                return [
+                    'youtube views', 'youtube seo', 'youtube growth', 'get views fast',
+                    'how to grow on youtube', 'video tags generator', 'youtube algorithm hack',
+                    'youtube shorts tips', 'increase watch time', 'viral youtube tags',
+                    'youtube seo tutorial', 'channel optimization', 'rank youtube videos',
+                    'youtube marketing', 'get subscribers fast'
+                ];
+            } else if (clean.includes('tiktok.com')) {
+                return [
+                    'tiktok viral', 'fyp', 'tiktok seo', 'tiktok trends',
+                    'how to get on fyp', 'tiktok algorithm hack', 'tiktok growth tips',
+                    'tiktok views booster', 'viral tiktok tags', 'tiktok search seo',
+                    'tiktok marketing', 'tiktok hashtag strategy', 'tiktok video seo'
+                ];
+            } else {
+                return [
+                    'web traffic', 'seo tips', 'website views', 'increase organic traffic',
+                    'google ranking hack', 'search engine optimization', 'website marketing',
+                    'get web traffic', 'link building', 'digital marketing strategy',
+                    'seo audit tools', 'optimize website', 'domain authority boost'
+                ];
+            }
+        }
+
         const suffix = ['views booster', 'tutorial', 'tips', 'growth hack', 'free', 'seo', 'optimized', 'viral', 'reels video', 'watchtime', 'tricks', 'guide', 'monetize', 'fast', 'strategies'];
-        const clean = seed.toLowerCase();
         const res = [clean];
         suffix.forEach(item => {
             res.push(`${clean} ${item}`);
@@ -780,13 +815,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function generateTikTokTags(seed) {
+        let clean = seed.toLowerCase().trim();
+        
+        // Intercept URLs to prevent yielding tags containing URL strings
+        if (clean.startsWith('http://') || clean.startsWith('https://') || clean.includes('www.')) {
+            if (clean.includes('tiktok.com')) {
+                return ['#fyp', '#trending', '#viral', '#tiktoktips', '#creatorhacks', '#tiktokseo', '#reelsviral', '#foryoupage', '#growthhacks', '#tiktoktrends'];
+            }
+        }
+
         const hashes = ['#fyp', '#trending', '#viral', '#foryoupage', '#tiktoktips', '#creatorhacks'];
-        const clean = seed.toLowerCase().replace(/[^a-zA-Z0-9]/g, '');
-        const res = [`#${clean}`];
+        const cleanRaw = clean.replace(/[^a-zA-Z0-9]/g, '');
+        const res = [`#${cleanRaw}`];
         hashes.forEach(tag => res.push(tag));
-        res.push(`#${clean}tips`);
-        res.push(`#${clean}viral`);
-        res.push(`#${clean}hack`);
+        res.push(`#${cleanRaw}tips`);
+        res.push(`#${cleanRaw}viral`);
+        res.push(`#${cleanRaw}hack`);
         return [...new Set(res)].slice(0, 10);
     }
 
