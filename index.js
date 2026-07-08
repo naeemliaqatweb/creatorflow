@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
         videoCount: 4,
         aspectRatio: '16/9',
         isMuted: 1, // Default: 1 (muted autoplay), 0 (unmuted manual click)
+        launchMode: 'iframe', // Default: 'iframe' grid, 'popup' opens separate windows
         sineNodes: JSON.parse(localStorage.getItem('creatorflow_sine_nodes') || localStorage.getItem('omniview_sine_nodes') || '[]'),
         instaSineNodes: JSON.parse(localStorage.getItem('creatorflow_insta_sine_nodes') || localStorage.getItem('omniview_insta_sine_nodes') || '[]')
     };
@@ -69,6 +70,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const customCountInput = document.getElementById('custom-count');
     const ratioBtns = safeQueryAll('.toggle-group .ratio-btn');
     const audioBtns = safeQueryAll('.audio-toggle .audio-btn');
+    const launchBtns = safeQueryAll('.toggle-group .launch-btn');
+
+    // Launch method toggle (Iframe Grid vs Popup window)
+    launchBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            launchBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.launchMode = btn.getAttribute('data-mode');
+        });
+    });
 
     // Preset counts
     presetBtns.forEach(btn => {
@@ -388,7 +399,43 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Render Cards
-        if (isBrowser2) {
+        if (state.launchMode === 'popup') {
+            mainVideoGrid.innerHTML = '';
+            mainVideoGrid.className = 'video-grid animate-fade-in grid-cols-1';
+            
+            // Build actual watch links to ensure high view counting rate
+            let watchUrl = rawInput;
+            const ytId = extractYouTubeId(rawInput);
+            if (ytId) {
+                watchUrl = `https://www.youtube.com/watch?v=${ytId}`;
+            }
+
+            for (let i = 0; i < count; i++) {
+                const width = 480;
+                const height = 360;
+                const left = (i % 4) * 150 + 100;
+                const top = Math.floor(i / 4) * 150 + 100;
+                const uniqueUrl = watchUrl.includes('?') ? `${watchUrl}&t_session=${i}` : `${watchUrl}?t_session=${i}`;
+                window.open(uniqueUrl, `_blank`, `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`);
+            }
+
+            // Print local instructions card
+            const confirmCard = document.createElement('div');
+            confirmCard.className = 'platform-guide-box border-success border-glow';
+            confirmCard.style.padding = '2rem';
+            confirmCard.style.textAlign = 'center';
+            confirmCard.innerHTML = `
+                <i class="fa-solid fa-circle-check" style="color: var(--success-color); font-size: 2.25rem; margin-bottom: 0.75rem;"></i>
+                <h4 style="margin: 0; font-size: 15px; color: #ffffff;">Launched ${count} Real Video Windows!</h4>
+                <p style="margin: 0.5rem 0; color: var(--text-secondary); font-size: 12px; line-height: 1.6;">
+                    To maximize view counting, make sure you:
+                    <br>1. Click <strong>"Allow Popups"</strong> in your browser address bar if the windows did not open.
+                    <br>2. <strong>Do not mute the video sound completely</strong> inside the player (YouTube filters muted plays).
+                    <br>3. Use a <strong>VPN/Proxy</strong> to rotate your IP address when running multiple loops (YouTube limits views per IP).
+                </p>
+            `;
+            mainVideoGrid.appendChild(confirmCard);
+        } else if (isBrowser2) {
             const viewports = [
                 { name: 'Mobile (Simulator)', ratio: '9 / 16', icon: 'fa-mobile-screen' },
                 { name: 'Mobile Large', ratio: '9 / 19.5', icon: 'fa-mobile-screen-button' },
