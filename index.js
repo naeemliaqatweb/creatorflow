@@ -761,43 +761,211 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- 7. Creator SEO Tools Event Listeners ---
 
-    // YouTube Thumbnail Extractor
+    // YouTube Video Metadata & Thumbnail Extractor
     addSafeListener('.btn-tool-action[data-action="extract-thumbnail"]', 'click', () => {
         const url = document.getElementById('thumb-url').value.trim();
         const id = extractYouTubeId(url);
         if (!id) return alert('Invalid YouTube video link.');
 
         const results = document.getElementById('thumbnail-results');
-        if (results) {
-            results.innerHTML = `
-                <h4>YouTube Video Thumbnails Extracted</h4>
-                <div class="thumbnail-grid-list">
-                    <div class="thumb-download-card">
-                        <img src="https://img.youtube.com/vi/${id}/maxresdefault.jpg" alt="HD Thumbnail" onerror="this.src='https://img.youtube.com/vi/${id}/hqdefault.jpg'">
-                        <div class="thumb-card-info">
-                            <h5>Ultra High-Definition (HD 1080p)</h5>
-                            <a class="btn-thumb-dl" href="https://img.youtube.com/vi/${id}/maxresdefault.jpg" target="_blank" download="maxres.jpg">Download Image</a>
+        if (!results) return;
+
+        // Show loading state
+        results.innerHTML = `
+            <div style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 0.75rem; color: var(--primary-color);"></i>
+                <p style="font-size: 13px; margin: 0;">Extracting video metadata, tags, and description...</p>
+            </div>
+        `;
+        results.classList.remove('hidden');
+
+        // Fetch via allorigins CORS proxy
+        const targetUrl = `https://www.youtube.com/watch?v=${id}`;
+        fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`)
+            .then(res => {
+                if (!res.ok) throw new Error("Failed to fetch from proxy");
+                return res.json();
+            })
+            .then(data => {
+                const html = data.contents;
+                
+                // Parse Title
+                let title = "Unknown Title";
+                const titleMatch = html.match(/<title>(.*?)<\/title>/i) || html.match(/<meta\s+property="og:title"\s+content="(.*?)"/i) || html.match(/<meta\s+name="title"\s+content="(.*?)"/i);
+                if (titleMatch && titleMatch[1]) {
+                    title = titleMatch[1].replace(" - YouTube", "");
+                }
+
+                // Parse Description
+                let description = "";
+                const descRegex = /"shortDescription":"(.*?)"/s;
+                const descMatch = html.match(descRegex);
+                if (descMatch && descMatch[1]) {
+                    try {
+                        description = JSON.parse(`"${descMatch[1]}"`);
+                    } catch (e) {
+                        description = descMatch[1].replace(/\\n/g, '\n').replace(/\\"/g, '"');
+                    }
+                } else {
+                    const metaDescMatch = html.match(/<meta\s+name="description"\s+content="(.*?)"/i) || html.match(/<meta\s+property="og:description"\s+content="(.*?)"/i);
+                    if (metaDescMatch && metaDescMatch[1]) {
+                        description = metaDescMatch[1];
+                    }
+                }
+
+                // Parse Tags/Keywords
+                let tags = [];
+                const keywordsMatch = html.match(/<meta\s+name="keywords"\s+content="(.*?)"/i);
+                if (keywordsMatch && keywordsMatch[1]) {
+                    tags = keywordsMatch[1].split(',').map(t => t.trim()).filter(t => t.length > 0);
+                } else {
+                    const tagRegex = /<meta\s+property="og:video:tag"\s+content="(.*?)"/gi;
+                    let match;
+                    while ((match = tagRegex.exec(html)) !== null) {
+                        if (match[1]) tags.push(match[1].trim());
+                    }
+                }
+
+                // Extract hashtags from description
+                const hashtagRegex = /#[\w\u0400-\u04FF]+/g;
+                const hashtags = description.match(hashtagRegex) || [];
+                const uniqueHashtags = [...new Set(hashtags)];
+
+                // Render all metadata in same screen!
+                renderMetadataResults(id, title, description, tags, uniqueHashtags);
+            })
+            .catch(err => {
+                console.error(err);
+                renderMetadataResults(id, "YouTube Video (Metadata extraction failed)", "Could not retrieve the full description due to network restrictions. Please check the YouTube website directly.", [], []);
+            });
+    });
+
+    function renderMetadataResults(id, title, description, tags, hashtags) {
+        const results = document.getElementById('thumbnail-results');
+        if (!results) return;
+
+        const tagsString = tags.join(', ');
+        const hashtagsString = hashtags.join(' ');
+
+        results.innerHTML = `
+            <style>
+                .metadata-body-grid {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                    gap: 1.5rem;
+                }
+                @media (min-width: 768px) {
+                    .metadata-body-grid {
+                        grid-template-columns: 1fr 1.2fr !important;
+                    }
+                }
+            </style>
+            <div class="metadata-results-container animate-fade-in" style="display: flex; flex-direction: column; gap: 1.5rem; width: 100%; text-align: left;">
+                <div class="metadata-header" style="padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <span class="badge" style="background: var(--youtube-color); color: #fff; margin-bottom: 0.5rem;"><i class="fa-brands fa-youtube"></i> Metadata Extracted</span>
+                    <h4 style="margin: 0; font-size: 15px; color: #ffffff; line-height: 1.4;">${title}</h4>
+                </div>
+
+                <div class="metadata-body-grid">
+                    <!-- Left Side: Thumbnails -->
+                    <div class="metadata-col-left" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <h5 style="margin: 0; font-size: 13px; color: var(--text-secondary);"><i class="fa-solid fa-image"></i> Video Thumbnails</h5>
+                        <div class="thumb-download-card" style="margin-bottom: 0.5rem; width: 100%;">
+                            <img src="https://img.youtube.com/vi/${id}/maxresdefault.jpg" alt="HD Thumbnail" onerror="this.src='https://img.youtube.com/vi/${id}/hqdefault.jpg'">
+                            <div class="thumb-card-info">
+                                <h5>Ultra High-Definition (HD 1080p)</h5>
+                                <a class="btn-thumb-dl" href="https://img.youtube.com/vi/${id}/maxresdefault.jpg" target="_blank" download="maxres.jpg">Download Image</a>
+                            </div>
+                        </div>
+                        <div class="thumb-download-card" style="margin-bottom: 0.5rem; width: 100%;">
+                            <img src="https://img.youtube.com/vi/${id}/sddefault.jpg" alt="SD Thumbnail">
+                            <div class="thumb-card-info">
+                                <h5>Standard Quality (SD 480p)</h5>
+                                <a class="btn-thumb-dl" href="https://img.youtube.com/vi/${id}/sddefault.jpg" target="_blank" download="sddefault.jpg">Download Image</a>
+                            </div>
+                        </div>
+                        <div class="thumb-download-card" style="margin-bottom: 0.5rem; width: 100%;">
+                            <img src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="HQ Thumbnail">
+                            <div class="thumb-card-info">
+                                <h5>Normal Quality (HQ)</h5>
+                                <a class="btn-thumb-dl" href="https://img.youtube.com/vi/${id}/hqdefault.jpg" target="_blank" download="hqdefault.jpg">Download Image</a>
+                            </div>
                         </div>
                     </div>
-                    <div class="thumb-download-card">
-                        <img src="https://img.youtube.com/vi/${id}/sddefault.jpg" alt="SD Thumbnail">
-                        <div class="thumb-card-info">
-                            <h5>Standard Quality (SD 480p)</h5>
-                            <a class="btn-thumb-dl" href="https://img.youtube.com/vi/${id}/sddefault.jpg" target="_blank" download="sddefault.jpg">Download Image</a>
+
+                    <!-- Right Side: Title, Tags, Description, Hashtags -->
+                    <div class="metadata-col-right" style="display: flex; flex-direction: column; gap: 1.25rem;">
+                        
+                        <!-- Tags Block -->
+                        <div class="meta-section-box glass-panel" style="padding: 1rem; border-radius: var(--radius-md); background: rgba(255,255,255,0.03);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <h5 style="margin: 0; font-size: 12px; color: var(--text-secondary);"><i class="fa-solid fa-tags"></i> Video Keywords/Tags (${tags.length})</h5>
+                                <button class="btn-action-small" id="btn-copy-extracted-tags" style="padding: 4px 8px; font-size: 11px;"><i class="fa-solid fa-copy"></i> Copy Tags</button>
+                            </div>
+                            <div class="tags-badge-container" style="display: flex; flex-wrap: wrap; gap: 0.5rem; max-height: 120px; overflow-y: auto; padding: 0.25rem;">
+                                ${tags.length > 0 ? tags.map(tag => `<span class="badge" style="background: rgba(255,255,255,0.08); color: var(--text-secondary); border: 1px solid rgba(255,255,255,0.08); font-size: 11px;">${tag}</span>`).join('') : '<span style="font-size: 12px; color: var(--text-muted);">No keywords found.</span>'}
+                            </div>
                         </div>
-                    </div>
-                    <div class="thumb-download-card">
-                        <img src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="HQ Thumbnail">
-                        <div class="thumb-card-info">
-                            <h5>Normal Quality (HQ)</h5>
-                            <a class="btn-thumb-dl" href="https://img.youtube.com/vi/${id}/hqdefault.jpg" target="_blank" download="hqdefault.jpg">Download Image</a>
+
+                        <!-- Hashtags Block -->
+                        <div class="meta-section-box glass-panel" style="padding: 1rem; border-radius: var(--radius-md); background: rgba(255,255,255,0.03);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <h5 style="margin: 0; font-size: 12px; color: var(--text-secondary);"><i class="fa-solid fa-hashtag"></i> Video Hashtags (${hashtags.length})</h5>
+                                <button class="btn-action-small" id="btn-copy-extracted-hashtags" style="padding: 4px 8px; font-size: 11px;"><i class="fa-solid fa-copy"></i> Copy Hashtags</button>
+                            </div>
+                            <div class="tags-badge-container" style="display: flex; flex-wrap: wrap; gap: 0.5rem; max-height: 80px; overflow-y: auto; padding: 0.25rem;">
+                                ${hashtags.length > 0 ? hashtags.map(tag => `<span class="badge" style="background: rgba(255, 68, 68, 0.1); color: #ff5e5e; border: 1px solid rgba(255, 68, 68, 0.2); font-size: 11px;">${tag}</span>`).join('') : '<span style="font-size: 12px; color: var(--text-muted);">No hashtags found in description.</span>'}
+                            </div>
                         </div>
+
+                        <!-- Description Block -->
+                        <div class="meta-section-box glass-panel" style="padding: 1rem; border-radius: var(--radius-md); background: rgba(255,255,255,0.03);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                                <h5 style="margin: 0; font-size: 12px; color: var(--text-secondary);"><i class="fa-solid fa-file-lines"></i> Full Description</h5>
+                                <button class="btn-action-small" id="btn-copy-extracted-desc" style="padding: 4px 8px; font-size: 11px;"><i class="fa-solid fa-copy"></i> Copy Description</button>
+                            </div>
+                            <textarea readonly style="width: 100%; height: 150px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-sm); padding: 0.5rem; font-size: 11.5px; color: var(--text-secondary); font-family: monospace; resize: none; overflow-y: auto;">${description || 'No description found.'}</textarea>
+                        </div>
+
                     </div>
                 </div>
-            `;
-            results.classList.remove('hidden');
+            </div>
+        `;
+
+        // Register button listeners
+        const copyTagsBtn = results.querySelector('#btn-copy-extracted-tags');
+        if (copyTagsBtn) {
+            copyTagsBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(tagsString).then(() => {
+                    const originalText = copyTagsBtn.innerHTML;
+                    copyTagsBtn.innerHTML = `<i class="fa-solid fa-check"></i> Copied!`;
+                    setTimeout(() => { copyTagsBtn.innerHTML = originalText; }, 1500);
+                });
+            });
         }
-    });
+
+        const copyHashBtn = results.querySelector('#btn-copy-extracted-hashtags');
+        if (copyHashBtn) {
+            copyHashBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(hashtagsString).then(() => {
+                    const originalText = copyHashBtn.innerHTML;
+                    copyHashBtn.innerHTML = `<i class="fa-solid fa-check"></i> Copied!`;
+                    setTimeout(() => { copyHashBtn.innerHTML = originalText; }, 1500);
+                });
+            });
+        }
+
+        const copyDescBtn = results.querySelector('#btn-copy-extracted-desc');
+        if (copyDescBtn) {
+            copyDescBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(description).then(() => {
+                    const originalText = copyDescBtn.innerHTML;
+                    copyDescBtn.innerHTML = `<i class="fa-solid fa-check"></i> Copied!`;
+                    setTimeout(() => { copyDescBtn.innerHTML = originalText; }, 1500);
+                });
+            });
+        }
+    }
 
     // YouTube Tag Generator
     addSafeListener('.btn-tool-action[data-action="generate-tags"]', 'click', () => {
