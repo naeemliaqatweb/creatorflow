@@ -555,7 +555,40 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
+        // Setup automatic play loop every 1 second
+        const playInterval = setInterval(() => {
+            try {
+                if (iframe && iframe.contentWindow) {
+                    if (src.includes('youtube.com') || src.includes('youtube-nocookie.com') || src.includes('youtu.be')) {
+                        // YouTube: Play Video command
+                        iframe.contentWindow.postMessage(JSON.stringify({
+                            event: 'command',
+                            func: 'playVideo',
+                            args: ''
+                        }), '*');
+                    } else if (src.includes('facebook.com')) {
+                        // Facebook: Play Video command
+                        iframe.contentWindow.postMessage(JSON.stringify({
+                            event: 'command',
+                            func: 'play',
+                            args: ''
+                        }), '*');
+                    } else if (src.includes('vimeo.com')) {
+                        // Vimeo: Play Video command
+                        iframe.contentWindow.postMessage(JSON.stringify({
+                            method: 'play'
+                        }), '*');
+                    }
+                }
+            } catch (e) {
+                // Ignore cross-origin errors if any
+            }
+        }, 1000);
+
+        card.dataset.playInterval = playInterval;
+
         card.querySelector('.btn-frame-delete').addEventListener('click', () => {
+            clearInterval(playInterval);
             card.remove();
             const currentCount = mainVideoGrid.querySelectorAll('.video-frame-card').length;
             if (currentCount === 0) {
@@ -1176,7 +1209,15 @@ ${tags}`;
     });
 
     function clearResults() {
-        if (mainVideoGrid) mainVideoGrid.innerHTML = '';
+        if (mainVideoGrid) {
+            const cards = mainVideoGrid.querySelectorAll('.video-frame-card');
+            cards.forEach(card => {
+                if (card.dataset.playInterval) {
+                    clearInterval(parseInt(card.dataset.playInterval));
+                }
+            });
+            mainVideoGrid.innerHTML = '';
+        }
         state.activeGridUrl = '';
         state.activeGridType = '';
         if (dynamicResultsCard) dynamicResultsCard.classList.add('hidden');
