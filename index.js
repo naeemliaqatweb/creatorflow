@@ -508,20 +508,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const iframe = card.querySelector('iframe');
         
-        // DETECT LOCAL DEVELOPMENT PROTOCOLS
+        // DETECT LOCAL DEVELOPMENT & TRUSTED PLATFORM DOMAINS
         const isLocalDev = window.location.protocol === 'file:' || 
                            window.location.hostname === 'localhost' || 
                            window.location.hostname === '127.0.0.1';
         
-        if (isLocalDev) {
-            // Dev Mode: Relax sandbox restrictions to allow direct local iframe loads
+        const isTrustedEmbed = src.includes('youtube.com') || 
+                               src.includes('youtube-nocookie.com') || 
+                               src.includes('youtu.be') || 
+                               src.includes('player.twitch.tv') || 
+                               src.includes('twitch.tv') || 
+                               src.includes('player.kick.com') || 
+                               src.includes('kick.com') || 
+                               src.includes('facebook.com') || 
+                               src.includes('instagram.com') || 
+                               src.includes('tiktok.com') || 
+                               src.includes('bilibili.com');
+
+        if (isLocalDev || isTrustedEmbed) {
+            // Remove sandbox restriction completely for trusted platforms/local dev so players can load, track sessions, and play smoothly.
             iframe.removeAttribute('sandbox');
             iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
-            console.log("CreatorFlow Dev Mode: Removed strict iframe sandbox for local testing.");
+            if (isLocalDev) {
+                console.log("CreatorFlow Dev Mode: Removed strict iframe sandbox for local testing.");
+            }
         } else {
-            // Production Mode: Apply strict sandbox safety
+            // Production Mode for general URLs: Apply strict sandbox safety
             iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
-            iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-popups allow-forms');
+            iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-popups allow-forms allow-popups-to-escape-sandbox');
         }
 
         if (width !== '100%') {
